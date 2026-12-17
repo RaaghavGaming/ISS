@@ -23,12 +23,14 @@ async fn main() {
         .route("/calculator", get(calculator_page))
         .route("/ask", get(ask_page).post(handle_ticket));
 
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
-        .await
-        .unwrap();
+    let port = std::env::var("PORT").unwrap_or_else(|_| "3000".to_string());
+    let addr = format!("0.0.0.0:{}", port);
+    let listener = tokio::net::TcpListener::bind(&addr)
+    .await
+    .unwrap();
 
-    println!("✅ Upgraded NIOS Help Desk running at http://127.0.0.1:3000");
-    axum::serve(listener, app).await.unwrap();
+    println!("✅ Upgraded NIOS Help Desk running on {}", addr);
+
 }
 
 fn load_page(file_name: &str) -> Html<String> {
