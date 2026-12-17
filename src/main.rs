@@ -26,11 +26,11 @@ async fn main() {
     let port = std::env::var("PORT").unwrap_or_else(|_| "3000".to_string());
     let addr = format!("0.0.0.0:{}", port);
     let listener = tokio::net::TcpListener::bind(&addr)
-    .await
-    .unwrap();
+        .await
+        .unwrap();
 
     println!("✅ Upgraded NIOS Help Desk running on {}", addr);
-
+    axum::serve(listener, app).await.unwrap();
 }
 
 fn load_page(file_name: &str) -> Html<String> {
