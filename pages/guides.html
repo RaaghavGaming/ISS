@@ -1,0 +1,15 @@
+<div class="card">
+    <h1>Searchable Student FAQs</h1>
+    <input type="text" id="faqSearch" onkeyup="filterFaqs()" placeholder="🔍 Search questions (e.g. TMA, TOC, passing)...">
+    <div class="faq-item" onclick="this.classList.toggle('open')"><b>How does Transfer of Credit (TOC) work? ▼</b><div class="faq-a">Transfer up to 2 passed subjects from a recognized board if you failed/compartmented within the last 5 years.</div></div>
+    <div class="faq-item" onclick="this.classList.toggle('open')"><b>What is the minimum passing mark? ▼</b><div class="faq-a">33% aggregate marks. For Class 12 practical subjects, pass theory and practical separately (33% each).</div></div>
+    <div class="faq-item" onclick="this.classList.toggle('open')"><b>Are TMAs needed for On-Demand Exams? ▼</b><div class="faq-a">No. Stream 3 & 4 ODE learners are evaluated 100% on exams without TMA marks.</div></div>
+</div>
+<script>
+function filterFaqs() {
+    const q = document.getElementById('faqSearch').value.toLowerCase();
+    document.querySelectorAll('.faq-item').forEach(el => {
+        el.style.display = el.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+    });
+}
+</script>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISS | NIOS Student Help Desk</title>
+    <style>
+        :root { --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; --primary: #0d9488; --border: #e2e8f0; }
+        [data-theme="dark"] { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --primary: #14b8a6; --border: #334155; }
+        * { box-sizing: border-box; transition: 0.2s; }
+        body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+        header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 20px; position: sticky; top: 0; z-index: 10; }
+        .nav-wrap { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .brand { font-weight: 800; font-size: 1.25rem; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 12px; }
+        .brand-title { color: var(--text); font-weight: 800; font-size: 1.25rem; line-height: 1.1; }
+        .brand-sub { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+        nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        nav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 6px; font-weight: 500; }
+        nav a:hover { background: var(--primary); color: #fff; }
+        .theme-btn { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 6px; cursor: pointer; }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+        .card:hover { transform: translateY(-2px); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); margin: 6px 0 16px 0; }
+        .btn { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+        .faq-item { border-bottom: 1px solid var(--border); padding: 12px 0; cursor: pointer; }
+        .faq-a { display: none; color: var(--muted); margin-top: 8px; }
+        .faq-item.open .faq-a { display: block; }
+        footer { max-width: 900px; margin: 40px auto 20px; padding: 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.88rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-wrap">
+            <a href="/" class="brand">
+                <svg width="36" height="36" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="var(--primary)"/>
+                    <path d="M8 13L16 9L24 13L16 17L8 13Z" fill="white"/>
+                    <path d="M11 16.5V21C11 21 13.5 23 16 23C18.5 23 21 21 21 21V16.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <div class="brand-title">ISS</div>
+                    <div class="brand-sub">NIOS Student Support</div>
+                </div>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/guides">Guides &amp; FAQs</a>
+                <a href="/calculator">Fee Estimator</a>
+                <a href="/ask">Ask a Query</a>
+                <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+            </nav>
+        </div>
+    </header>
+    <div class="container">{{CONTENT}}</div>
+    <footer>
+        <strong>ISS • NIOS Student Help Desk</strong> • Independent Private Guidance Portal<br>
+        Not officially affiliated with NIOS.
+    </footer>
+    <script>
+        const saved = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+        document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀️ Light' : '🌙 Dark';
+        function toggleTheme() {
+            const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ Light' : '🌙 Dark';
+        }
+    </script>
+</body>
+</html>

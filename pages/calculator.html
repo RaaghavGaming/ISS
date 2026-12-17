@@ -1,0 +1,22 @@
+<div class="card">
+    <h1>Exam Fee Estimator</h1>
+    <label>Exam Mode</label>
+    <select id="mode" onchange="calc()">
+        <option value="public">Public Exam (Apr/May or Oct/Nov)</option>
+        <option value="ode">On-Demand Exam (ODE)</option>
+    </select>
+    <label>Total Subjects</label>
+    <input type="number" id="subs" value="5" min="1" max="7" onchange="calc()">
+    <label>Subjects with Practicals</label>
+    <input type="number" id="prac" value="1" min="0" max="5" onchange="calc()">
+    <h2>Estimated Total: <span id="out" style="color:var(--primary)">₹1,650</span></h2>
+</div>
+<script>
+function calc() {
+    const m = document.getElementById('mode').value;
+    const s = parseInt(document.getElementById('subs').value) || 0;
+    const p = parseInt(document.getElementById('prac').value) || 0;
+    const total = m === 'public' ? (s * 300 + p * 150) : (s * 600 + p * 200);
+    document.getElementById('out').textContent = '₹' + total.toLocaleString('en-IN');
+}
+</script>

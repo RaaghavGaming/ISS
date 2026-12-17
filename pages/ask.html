@@ -1,0 +1,23 @@
+<div class="card">
+    <h1>Submit a Support Ticket</h1>
+    <form action="/ask" method="POST">
+        <label>Your Name</label>
+        <input type="text" name="student_name" required>
+        <label>Course / Stream</label>
+        <select name="stream">
+            <option>Secondary (Class 10)</option>
+            <option>Senior Secondary (Class 12)</option>
+            <option>On-Demand Exam (ODE)</option>
+        </select>
+        <label>Topic Category</label>
+        <select name="category">
+            <option>Admissions & TOC</option>
+            <option>TMA & Assignments</option>
+            <option>Hall Ticket & Exam Dates</option>
+            <option>Results & Marksheet</option>
+        </select>
+        <label>Your Question</label>
+        <textarea name="question" rows="4" required></textarea>
+        <button type="submit" class="btn">Submit Query</button>
+    </form>
+</div>
