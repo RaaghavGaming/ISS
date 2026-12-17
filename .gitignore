@@ -1,1 +1,3 @@
 target/
+iss_data.db
+static/uploads/*
